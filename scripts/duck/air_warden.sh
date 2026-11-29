@@ -43,7 +43,8 @@ while true; do
       else
         ACTION="fresh_start"
       fi
-      nohup caffeinate -dis env MICRODUCK_WARM_START=1 uv run train "$TASK" \
+      EXTRA=$(parse env_extra "")
+      nohup caffeinate -dis env MICRODUCK_WARM_START=1 $EXTRA uv run train "$TASK" \
         --gpu-ids None --env.scene.num-envs "$NENV" --agent.max-iterations "$MAXIT" \
         --agent.seed "$SEED" --agent.save-interval 25 --agent.logger tensorboard \
         --agent.run-name "$RUN" $RESUME > "/tmp/$RUN.log" 2>&1 &
