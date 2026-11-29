@@ -58,6 +58,8 @@ Joint layout (14 actuated joints):
 
 import math
 import os
+import mujoco
+import torch
 from copy import deepcopy
 
 # Symmetry
@@ -800,12 +802,44 @@ def make_env_cfg(
     cfg.scene.terrain.terrain_type = "plane"
     cfg.scene.terrain.terrain_generator = None
 
+    # ── Mount curriculum (MICRODUCK_MOUNT=1, talent_mount1) ──────────────────
+    # Бокс 0.07 м высотой в 0.55 м перед уткой; награды: подойти + залезть
+    # (trunk над боксом) + держаться. Курыкалум залезания под номер-мечту.
+    if os.environ.get("MICRODUCK_MOUNT"):
+        def mount_spec_fn(base_spec: mujoco.MjSpec) -> mujoco.MjSpec:
+            box = base_spec.worldbody.add_body(name="mount_box")
+            box.add_geom(
+                name="mount_box_top", type=mujoco.mjtGeom.mjGEOM_BOX,
+                pos=[0.55, 0.0, 0.035], size=[0.14, 0.10, 0.035],
+                rgba=[0.8, 0.6, 0.2, 0.6], contype=1, conaffinity=1,
+            )
+            return base_spec
+
+        old_fn = cfg.scene.spec_fn
+        cfg.scene.spec_fn = (mount_spec_fn(old_fn) if callable(old_fn) else mount_spec_fn)
+
     # ── Curriculum ────────────────────────────────────────────────────────────
     del cfg.curriculum["terrain_levels"]
     del cfg.curriculum["command_vel"]
 
     # Head pose command range curriculum — same per-joint widening as the
     # velocity/standup envs (5% → 100% of each joint's reachable delta).
+    # ── Mount rewards (MICRODUCK_MOUNT=1) ───────────────────────────────────
+    # Подойти к боксу (x 0.35→0.55), залезть (trunk над боксом при x на боксе),
+    # держаться стоя. Всё — из root_link_pos_w (паттерн туговских rewards).
+    def _mount_progress(env) -> "torch.Tensor":
+        x = env.scene["robot"].data.root_link_pos_w[:, 0]
+        return torch.clamp((x - 0.30) / 0.25, min=0.0, max=1.0)
+
+    def _mount_climb(env) -> "torch.Tensor":
+        pos = env.scene["robot"].data.root_link_pos_w
+        on_box = ((pos[:, 0] > 0.41) & (pos[:, 0] < 0.69)).float()
+        height = torch.tanh(torch.clamp((pos[:, 2] - 0.05) / 0.035, min=0.0))
+        return on_box * height
+
+    cfg.rewards["mount_progress"] = RewardTermCfg(func=_mount_progress, weight=2.0)
+    cfg.rewards["mount_climb"] = RewardTermCfg(func=_mount_climb, weight=4.0)
+
     cfg.curriculum["head_pose_range"] = CurriculumTermCfg(
         func=microduck_mdp.pose_command_range_curriculum,
         params={
