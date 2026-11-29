@@ -25,6 +25,9 @@ WORK_ORDERS = [
     {"id": "WO-3", "arc": "пьедестал полный (залез+подъём+прыжок)", "machine": "—", "gate": "требует сданного actor3 + mount-курикулум", "status": "BLOCKED честно"},
     {"id": "WO-4", "arc": "хор стоя «Ария и поклон»", "machine": "pro", "gate": "все сцены PASS у quack-sonata", "status": "ГОТОВ К ПОСТАНОВКЕ"},
     {"id": "WO-5", "arc": "talent_actor3 (ФИКС наблюдаемости: obs несёт alpha)", "machine": "air", "gate": "экзамен seated >= 50%", "status": "СДАН: 98% (9.7/9.9s) — ПЕРВЫЙ КОМАНДНЫЙ АКТЁР CPU!"},
+    {"id": "WO-6", "arc": "mount_cur1 (бокс-куррикулум: подход+залезание)", "machine": "pro", "gate": "подход >=80% времени, на боксе >=40% к 500", "status": "в работе (375+/800)"},
+    {"id": "WO-7", "arc": "roller_air2 (роллеры-марафон 1500)", "machine": "air", "gate": "5/5 финишей < 33.6s", "status": "погиб на 37 при ребуте — резюм взведён после mount_cur2"},
+    {"id": "WO-8", "arc": "mount_cur2_air (перч seed 5, MICRODUCK_MOUNT=1)", "machine": "air", "gate": "как mount_cur1", "status": "ЗАВЕРШЕНА 800/800 — удвоение данных перч-адаптации"},
 ]
 
 def sh(cmd, timeout=60):
