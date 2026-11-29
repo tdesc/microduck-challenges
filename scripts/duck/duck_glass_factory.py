@@ -24,7 +24,7 @@ WORK_ORDERS = [
     {"id": "WO-2", "arc": "talent_load1 (DR-пассажир 0.15-0.35 кг)", "machine": "pro", "gate": "СЦЕНА1 seated >= 50% к 400", "status": "REFUTED закрыт (пик 7%, позитив-контроль)"},
     {"id": "WO-3", "arc": "пьедестал полный (залез+подъём+прыжок)", "machine": "—", "gate": "требует сданного actor3 + mount-курикулум", "status": "BLOCKED честно"},
     {"id": "WO-4", "arc": "хор стоя «Ария и поклон»", "machine": "pro", "gate": "все сцены PASS у quack-sonata", "status": "ГОТОВ К ПОСТАНОВКЕ"},
-    {"id": "WO-5", "arc": "talent_actor3 (ФИКС наблюдаемости: obs несёт alpha)", "machine": "air", "gate": "экзамен seated >= 50%", "status": "в работе, resume от 375"},
+    {"id": "WO-5", "arc": "talent_actor3 (ФИКС наблюдаемости: obs несёт alpha)", "machine": "air", "gate": "экзамен seated >= 50%", "status": "СДАН: 98% (9.7/9.9s) — ПЕРВЫЙ КОМАНДНЫЙ АКТЁР CPU!"},
 ]
 
 def sh(cmd, timeout=60):
