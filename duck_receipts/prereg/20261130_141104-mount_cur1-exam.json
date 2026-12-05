@@ -1,0 +1,23 @@
+{
+ "schema": "colony.duck.exam.v1",
+ "run": "mount_cur1",
+ "ckpt": "model_799.pt",
+ "task": "Mjlab-GotATalent-MicroDuck",
+ "num_envs": 64,
+ "steps": 650,
+ "warmup_skipped": 100,
+ "episode_length_s": 12.0,
+ "metrics": {
+  "on_box_frac_total": 0.0222,
+  "on_box_frac_steady": 0.0199,
+  "approach_frac_total": 0.5,
+  "approach_frac_steady": 0.5
+ },
+ "prereg": {
+  "confirm_if": "on_box>=0.40 and approach>=0.80",
+  "refute_if": "on_box<0.10 or approach<0.50"
+ },
+ "verdict": "refute",
+ "wall_s": 135.2,
+ "traj_file": "20261130_141104_mount_exam_traj.npy"
+}

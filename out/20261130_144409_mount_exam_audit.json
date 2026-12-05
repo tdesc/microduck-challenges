@@ -1,0 +1,69 @@
+{
+ "schema": "colony.duck.mount_audit.v1",
+ "protocol_version": 1,
+ "dt_s": 0.02,
+ "steps": 650,
+ "envs": 64,
+ "metrics": {
+  "on_box_frac": 0.0157,
+  "at_box_frac": 0.0,
+  "near_frac": 0.4377,
+  "approach_x_frac": 0.0724,
+  "on_box_hold_s": 0.0,
+  "median_min_dist_m": 0.44,
+  "envs_within_near": 1,
+  "final_z_median": 0.085
+ },
+ "phases": {
+  "on_box": {
+   "frac": 0.0157,
+   "first_step": 0,
+   "first_s": 0.0
+  },
+  "at_box": {
+   "frac": 0.0,
+   "first_step": null,
+   "first_s": null
+  },
+  "approach": {
+   "frac": 0.4377,
+   "first_step": 0,
+   "first_s": 0.0
+  },
+  "down": {
+   "frac": 0.0005,
+   "first_step": 44,
+   "first_s": 0.88
+  },
+  "far": {
+   "frac": 0.5462,
+   "first_step": 0,
+   "first_s": 0.0
+  },
+  "tracked": {
+   "env": 27,
+   "on_box_frac": 0.0,
+   "at_box_frac": 0.0,
+   "approach_frac": 0.0
+  }
+ },
+ "events": {
+  "t_reach_near_s": 11.98,
+  "z_max_near_box": 0.118,
+  "t_z_max_near_s": 12.02,
+  "z_over_box_top_max_near": 0.048,
+  "z_max_anywhere": 0.1206
+ },
+ "verdict": "refute",
+ "diagnosis": [
+  {
+   "code": "RISES_BUT_FALLS",
+   "finding": "у бокса поднимался до кромки, но удержания нет",
+   "curriculum_delta": "добавить hold-награду (trunk над боксом, dt-бонус) и штраф схода"
+  }
+ ],
+ "evidence_steps": [
+  601,
+  649
+ ]
+}

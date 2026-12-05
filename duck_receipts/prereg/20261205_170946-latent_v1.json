@@ -1,0 +1,21 @@
+{
+ "schema": "colony.duck.prereg.v1",
+ "frozen_at": "2026-12-05T17:09:46+00:00",
+ "name": "latent_v1",
+ "hypothesis": "Латентная динамика: сеть (окно H=8 наблюдений 61-мер -> скрытый латент 32 tanh -> линейная головка) предсказывает Δпродвижения B-A и вероятность падения при интервенции команды, обученная на контрафактных парах, обобщается на held-out пары новых seed'ов",
+ "prediction": "на held-out (>=20% пар, seed'ы не пересекаются с train): MAE Δпрогресса <= 0.15 м И AUC падения >= 0.70; минимум 60 валидных пар с проверенным расхождением",
+ "refutes": "MAE > 0.30 м или AUC < 0.55 — латент первого порядка не несёт динамики утки; либо сбор разошёлся",
+ "run": {
+  "task": "latent_dynamics_offline",
+  "num_envs": 0,
+  "max_iterations": 0,
+  "seed": 0
+ },
+ "parent": "microduck_causal_network seed + pairs от actor3b/974 и sprint gentle1/749 (см. out/latent_v1/pairs_manifest.json)",
+ "commitment_sha256": "ab12f775177d8545f1a6e361ed4138df9c5c14006372936af490b7b0eafa22b7",
+ "verdict": {
+  "ruling": "PREDICTION_FULFILLED",
+  "evidence": "gate exit=0; mae=0.008642 auc=0.8136 pairs_heldout=32 (prereg gate PASS, exit 0 из обоих cwd; пороги распарсены из текста prereg: MAE<=0.15, AUC>=0.70)",
+  "commitment_intact": true
+ }
+}

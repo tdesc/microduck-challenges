@@ -1,0 +1,15 @@
+{
+ "schema": "colony.duck.prereg.v1",
+ "frozen_at": "2026-11-29T21:45:35+00:00",
+ "name": "mount_cur2_air",
+ "hypothesis": "Mount-курикулум на втором семене/машине (Air): удвоение данных перч-адаптации, проверка независимости от машины (Pro vs Air) — ноги/бокс те же",
+ "prediction": "к iter 500: СЦЕНА-mount экзамен (trunk над боксом при x на боксе) >= 40% времени эпизода — как mount_cur1 на Pro",
+ "refutes": "подход слабее (<50% времени) или на боксе < 10% — перч-адаптация не переносима между машинами",
+ "run": {
+  "task": "Mjlab-GotATalent-MicroDuck",
+  "num_envs": 256,
+  "max_iterations": 800,
+  "seed": 5
+ },
+ "commitment_sha256": "d822c67e2baed0a7e68eb4def3843f5f58cd46c0a08f266fad895afaf48ff89d"
+}

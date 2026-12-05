@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "drifts": [
+  {
+   "id": "stale_work_order",
+   "detector": "stale_progress_after_verdict",
+   "match": {
+    "wo": "WO-6",
+    "run": "mount_cur1",
+    "verdict_ref": "duck_glass.jsonl:8696"
+   }
+  },
+  {
+   "id": "duck001_no_status",
+   "detector": "order_status_missing",
+   "match": {
+    "gf_duck": "GF-DUCK-001"
+   }
+  },
+  {
+   "id": "duck002_no_status",
+   "detector": "order_status_missing",
+   "match": {
+    "gf_duck": "GF-DUCK-002"
+   }
+  },
+  {
+   "id": "duck003_no_status",
+   "detector": "order_status_missing",
+   "match": {
+    "gf_duck": "GF-DUCK-003"
+   }
+  },
+  {
+   "id": "duck007_no_work_order",
+   "detector": "no_work_order_event",
+   "match": {
+    "gf_duck": "GF-DUCK-007"
+   }
+  },
+  {
+   "id": "fe07be63_unnamed_verdict",
+   "detector": "verdict_unnamed",
+   "match": {
+    "gf_duck": "GF-DUCK-006",
+    "sha8": "fe07be63"
+   }
+  },
+  {
+   "id": "prereg_no_machine_link",
+   "detector": "link_by_name_only",
+   "match": {
+    "min_count": 3
+   }
+  },
+  {
+   "id": "trackwave_gap",
+   "detector": "trackwave_order_gap",
+   "match": {
+    "gf_duck_any": true
+   }
+  },
+  {
+   "id": "foreign_order_id",
+   "detector": "unknown_order_id",
+   "match": {
+    "id": "GF-d71244fd670d0534e828db90"
+   }
+  }
+ ]
+}

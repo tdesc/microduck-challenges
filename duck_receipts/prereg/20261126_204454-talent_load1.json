@@ -11,5 +11,10 @@
   "max_iterations": 600,
   "seed": 1
  },
- "commitment_sha256": "12e68baf7cf03770f1f3841cab599c05d7679a393bfc80d3a59819be1ddacd1d"
+ "commitment_sha256": "12e68baf7cf03770f1f3841cab599c05d7679a393bfc80d3a59819be1ddacd1d",
+ "verdict": {
+  "ruling": "PREDICTION_REFUTED",
+  "evidence": "Скан кривой послушания: model_400/450/500/599 = 0.0/0.0/0.7/0.0 секунд seated из 9.9 commanded. Пик 7% << 50% порога. Позитив-контроль: 0.7с на model_500 доказывает что sit-флаг НАБЛЮДАЕТСЯ политикой (канал жив) — вес командного канала не поднимается масштабом 256x600 при любой из трёх схем наград. Третий независимый REFUTED: командное актёрство требует GPU-рецепта 4096x3000",
+  "commitment_intact": true
+ }
 }

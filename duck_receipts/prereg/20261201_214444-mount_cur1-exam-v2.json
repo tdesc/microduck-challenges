@@ -1,0 +1,86 @@
+{
+ "schema": "colony.duck.exam.v2",
+ "run": "13-03-52_mount_cur4",
+ "ckpt": "model_799.pt",
+ "task": "Mjlab-GotATalent-MicroDuck",
+ "num_envs": 64,
+ "steps": 600,
+ "seed": 0,
+ "deterministic": true,
+ "protocol_version": 2,
+ "audit": {
+  "schema": "colony.duck.mount_audit.v2",
+  "protocol_version": 2,
+  "frame": "world (physical box frame; world = local + env_origins)",
+  "dt_s": 0.02,
+  "steps": 600,
+  "envs": 64,
+  "metrics": {
+   "on_box_frac": 0.0153,
+   "at_box_frac": 0.0,
+   "near_frac": 0.4671,
+   "approach_x_frac": 0.0741,
+   "on_box_hold_s": 0.0,
+   "median_min_dist_m": 0.449,
+   "envs_within_near": 1,
+   "final_z_median": 0.074
+  },
+  "phases": {
+   "on_box": {
+    "frac": 0.0153,
+    "first_step": 0,
+    "first_s": 0.0
+   },
+   "at_box": {
+    "frac": 0.0,
+    "first_step": null,
+    "first_s": null
+   },
+   "approach": {
+    "frac": 0.4671,
+    "first_step": 0,
+    "first_s": 0.0
+   },
+   "down": {
+    "frac": 0.0011,
+    "first_step": 32,
+    "first_s": 0.64
+   },
+   "far": {
+    "frac": 0.5165,
+    "first_step": 0,
+    "first_s": 0.0
+   },
+   "evidence": {
+    "env": 41,
+    "min_dist_m": 0.105,
+    "on_box_frac": 0.0017,
+    "at_box_frac": 0.0,
+    "approach_frac": 0.0
+   }
+  },
+  "events": {
+   "t_reach_near_s": 11.98,
+   "z_max_near_box": 0.1146,
+   "t_z_max_near_s": 11.98,
+   "z_over_box_top_max_near": 0.0446,
+   "z_max_anywhere": 0.1264
+  },
+  "verdict": "refute",
+  "diagnosis": [
+   {
+    "code": "RISES_BUT_FALLS",
+    "finding": "у бокса поднимался до кромки, но удержания нет",
+    "curriculum_delta": "добавить hold-награду (trunk над боксом, dt-бонус) и штраф схода"
+   }
+  ],
+  "evidence_env": 41,
+  "evidence_steps": [
+   599
+  ]
+ },
+ "artifacts": {
+  "npz": "20261201_214444_mount_exam.npz",
+  "audit": "20261201_214444_mount_exam_audit.json"
+ }
+}

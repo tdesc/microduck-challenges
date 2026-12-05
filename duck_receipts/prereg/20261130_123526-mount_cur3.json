@@ -1,0 +1,15 @@
+{
+ "schema": "colony.duck.prereg.v1",
+ "frozen_at": "2026-11-30T12:35:26+00:00",
+ "name": "mount_cur3",
+ "hypothesis": "Фикс frame (env_spacing=0): origins обнулены, бокс (0.55,0) достижим из каждого спавна (0.11-0.80м), награды подхода/залезания направляют каждый env — курикулум залезания обучается на CPU",
+ "prediction": "к iter 500: on_box (trunk z в [0.075,0.13], x в (0.41,0.69)) >= 40% времени эпизода; подход (x>0.40) >= 80%; замер world-frame по mount-audit v2",
+ "refutes": "on_box < 10% или подход < 50% — сигнал не направляет даже после фикса frame",
+ "run": {
+  "task": "Mjlab-GotATalent-MicroDuck",
+  "num_envs": 256,
+  "max_iterations": 800,
+  "seed": 6
+ },
+ "commitment_sha256": "f0ded05423353757cea7cd7d6b25d13d6ba28fa78d844aa9bcdfcc7be770828c"
+}
