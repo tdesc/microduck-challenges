@@ -1,0 +1,15 @@
+{
+ "schema": "colony.duck.prereg.v1",
+ "frozen_at": "2026-12-01T10:06:40+00:00",
+ "name": "mount_cur4_air",
+ "hypothesis": "Машинонезависимость дельты hold-стека (cur4): тот же курикулум на Air (256 env, seed 9) даёт тот же класс поведения удержания на боксе, что mount_cur4 на Pro (seed 8)",
+ "prediction": "к iter 500: on_box >= 40%, подход >= 80%, on_box_hold_s >= 1.0 (mount-audit v2, 600 шагов)",
+ "refutes": "on_box < 10% или hold < 1.0 при подходе >= 50% — дельта не переносима или недостаточна",
+ "run": {
+  "task": "Mjlab-GotATalent-MicroDuck",
+  "num_envs": 256,
+  "max_iterations": 800,
+  "seed": 9
+ },
+ "commitment_sha256": "10d9fb4c2923da9aaa519294e1d117ff8e9e704c84ac3f2c64f5b339704bac1c"
+}

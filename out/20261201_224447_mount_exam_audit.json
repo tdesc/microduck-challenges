@@ -1,0 +1,72 @@
+{
+ "schema": "colony.duck.mount_audit.v2",
+ "protocol_version": 4,
+ "frame": "world (physical box frame; world = local + env_origins)",
+ "dt_s": 0.02,
+ "steps": 600,
+ "envs": 64,
+ "metrics": {
+  "on_box_frac": 0.0602,
+  "at_box_frac": 0.0,
+  "near_frac": 0.4246,
+  "approach_x_frac": 0.0641,
+  "on_box_hold_s": 0.0,
+  "median_min_dist_m": 0.418,
+  "envs_within_near": 0,
+  "final_z_median": 0.11
+ },
+ "phases": {
+  "on_box": {
+   "frac": 0.0602,
+   "first_step": 0,
+   "first_s": 0.0
+  },
+  "at_box": {
+   "frac": 0.0,
+   "first_step": null,
+   "first_s": null
+  },
+  "approach": {
+   "frac": 0.4246,
+   "first_step": 0,
+   "first_s": 0.0
+  },
+  "down": {
+   "frac": 0.0007,
+   "first_step": 29,
+   "first_s": 0.58
+  },
+  "far": {
+   "frac": 0.5145,
+   "first_step": 0,
+   "first_s": 0.0
+  },
+  "evidence": {
+   "env": 52,
+   "min_dist_m": 0.171,
+   "on_box_frac": 0.0,
+   "at_box_frac": 0.0,
+   "approach_frac": 0.9983
+  }
+ },
+ "events": {
+  "t_reach_near_s": null,
+  "z_max_near_box": null,
+  "t_z_max_near_s": null,
+  "z_over_box_top_max_near": null,
+  "z_max_anywhere": 0.1214
+ },
+ "verdict": "refute",
+ "diagnosis": [
+  {
+   "code": "WALK_MISSING",
+   "finding": "даже при STAND-команде подход не растёт — в репертуаре базы нет ходьбы к точке",
+   "curriculum_delta": "адаптер walk_to_point до mount (ступень 1 лестницы GF-DUCK-006), потом mount_cur5 от него"
+  }
+ ],
+ "evidence_env": 52,
+ "evidence_steps": [
+  0,
+  599
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "colony.duck.prereg.v1",
+ "frozen_at": "2026-12-01T22:55:34+00:00",
+ "name": "walk_to_point",
+ "hypothesis": "Ступень 1 лестницы (GF-DUCK-006): база actor3b (posture-репертуар) дообучается dense-наградой −дистанция до точки (1.2,0) + бонус удержания в зоне 0.15м, STAND-прироллен (sit_prob=0), толчки тренинговые — примитив 'ходьба к точке' формируется файнтюном за ~600 итераций",
+ "prediction": "к iter 1400 (974+~426 новых): медиана min-дистанции до цели <= 0.20 м; доля времени в зоне 0.15 м (arrive_frac) >= 30%; замер walk-audit v1 (seed 0, 600 шагов, STAND-форс, толчки 3-6с)",
+ "refutes": "медиана min-дистанции > 0.45 м (уровень mount-экзаменов = ходьбы нет) или arrive_frac < 10% — dense-шейпинг не рождает локомоцию из posture-репертуара",
+ "run": {
+  "task": "Mjlab-GotATalent-MicroDuck",
+  "num_envs": 256,
+  "max_iterations": 1600,
+  "seed": 10
+ },
+ "parent": "logs/rsl_rl/got_a_talent/2026-11-28_23-37-59_talent_actor3b/model_974.pt (base_v1, sha256 44c59c85…, synced from Air 2026-12-02)",
+ "commitment_sha256": "d2c63c6f0a8b1bf992809802907b6b3082676e6c3b2e53f1d3402e5707b3892b",
+ "verdict": {
+  "ruling": "NOT_EVALUABLE",
+  "evidence": "superseded before measurement: resume is warm-start (patch 5) — counter restarted at 0/1600, so the frozen absolute gate 'iter 1400 (974+~426 new)' does not match the run; killed 2 min in, no data collected. Corrected prereg follows with max_iterations 600 and gate at iter 400.",
+  "commitment_intact": true
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "colony.duck.walk_audit.v1",
+ "protocol_version": 1,
+ "frame": "world (single physical target; world = local + env_origins)",
+ "dt_s": 0.02,
+ "steps": 600,
+ "envs": 64,
+ "metrics": {
+  "median_min_dist_m": 0.978,
+  "arrive_frac": 0.0,
+  "arrive_hold_s": 0.0,
+  "envs_arrived": 0,
+  "approach_frac": 0.0,
+  "far_frac": 1.0,
+  "final_dist_median": 1.233
+ },
+ "events": {
+  "t_first_near_s": null,
+  "min_dist_global": 0.638
+ },
+ "phases": {
+  "at_target_frac": 0.0,
+  "approach_frac": 0.0,
+  "far_frac": 1.0,
+  "evidence": {
+   "env": 19,
+   "min_dist_m": 0.638
+  }
+ },
+ "verdict": "refute",
+ "diagnosis": [
+  {
+   "code": "NO_WALK",
+   "finding": "локомоции к цели нет вовсе",
+   "curriculum_delta": "ставить curriculum дистанций (0.3→1.5 м по стадиям) и дообучать дольше"
+  }
+ ],
+ "evidence_steps": [
+  599
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "colony.duck.mount_audit.v2",
+ "protocol_version": 3,
+ "frame": "world (physical box frame; world = local + env_origins)",
+ "dt_s": 0.02,
+ "steps": 600,
+ "envs": 64,
+ "metrics": {
+  "on_box_frac": 0.0116,
+  "at_box_frac": 0.0,
+  "near_frac": 0.4725,
+  "approach_x_frac": 0.0711,
+  "on_box_hold_s": 0.0,
+  "median_min_dist_m": 0.422,
+  "envs_within_near": 0,
+  "final_z_median": 0.11
+ },
+ "phases": {
+  "on_box": {
+   "frac": 0.0116,
+   "first_step": 0,
+   "first_s": 0.0
+  },
+  "at_box": {
+   "frac": 0.0,
+   "first_step": null,
+   "first_s": null
+  },
+  "approach": {
+   "frac": 0.4725,
+   "first_step": 0,
+   "first_s": 0.0
+  },
+  "down": {
+   "frac": 0.0011,
+   "first_step": 32,
+   "first_s": 0.64
+  },
+  "far": {
+   "frac": 0.5148,
+   "first_step": 0,
+   "first_s": 0.0
+  },
+  "evidence": {
+   "env": 52,
+   "min_dist_m": 0.171,
+   "on_box_frac": 0.0,
+   "at_box_frac": 0.0,
+   "approach_frac": 0.9983
+  }
+ },
+ "events": {
+  "t_reach_near_s": null,
+  "z_max_near_box": null,
+  "t_z_max_near_s": null,
+  "z_over_box_top_max_near": null,
+  "z_max_anywhere": 0.1264
+ },
+ "verdict": "refute",
+ "diagnosis": [
+  {
+   "code": "NO_BOX_ENGAGEMENT",
+   "finding": "к боксу не подходит вовсе — направляющего сигнала нет",
+   "curriculum_delta": "исправить frame наград (env-local, env_spacing=0) и переучить"
+  }
+ ],
+ "evidence_env": 52,
+ "evidence_steps": [
+  0,
+  599
+ ]
+}

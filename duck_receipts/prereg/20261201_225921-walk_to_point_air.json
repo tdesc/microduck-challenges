@@ -1,0 +1,21 @@
+{
+ "schema": "colony.duck.prereg.v1",
+ "frozen_at": "2026-12-01T22:59:21+00:00",
+ "name": "walk_to_point_air",
+ "hypothesis": "Машинонезависимость ступени 1: тот же walk_to_point файнтюн (dense −дистанция + arrive-бонус, STAND-прироллен) на Air (seed 11) формирует тот же примитив ходьбы",
+ "prediction": "к iter 400: медиана min-дистанции <= 0.20 м; arrive_frac >= 30%; walk-audit v1",
+ "refutes": "медиана > 0.45 м или arrive_frac < 10% — примитив не переносим",
+ "run": {
+  "task": "Mjlab-GotATalent-MicroDuck",
+  "num_envs": 256,
+  "max_iterations": 600,
+  "seed": 11
+ },
+ "parent": "logs/rsl_rl/got_a_talent/2026-11-28_23-37-59_talent_actor3b/model_974.pt (base_v1, локальный на Air; warm-start, счётчик с нуля)",
+ "commitment_sha256": "7d456044910305fb630fb878fa6f13d9444f8dc7062f69c773856639e40da205",
+ "verdict": {
+  "ruling": "PREDICTION_REFUTED",
+  "evidence": "walk-exam Air 20261203_004229: median 0.978, arrive 0.0 — бит-в-бит с Pro. Машинонезависимый anti-walk.",
+  "commitment_intact": true
+ }
+}

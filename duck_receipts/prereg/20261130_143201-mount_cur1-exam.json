@@ -1,0 +1,26 @@
+{
+ "schema": "colony.duck.exam.v1",
+ "run": "mount_cur1",
+ "ckpt": "model_799.pt",
+ "task": "Mjlab-GotATalent-MicroDuck",
+ "num_envs": 64,
+ "steps": 650,
+ "warmup_skipped": 100,
+ "episode_length_s": 12.0,
+ "metrics": {
+  "frame": "env-local (root - env_origins); world-frame fractions are an artifact of grid-spaced origins",
+  "on_box_frac_total": 0.0247,
+  "on_box_frac_steady": 0.013,
+  "approach_frac_total": 0.1062,
+  "approach_frac_steady": 0.1031,
+  "median_min_dist_to_box_m": 0.486,
+  "envs_within_035m_of_box": 17
+ },
+ "prereg": {
+  "confirm_if": "on_box>=0.40 and approach>=0.80",
+  "refute_if": "on_box<0.10 or approach<0.50"
+ },
+ "verdict": "refute",
+ "wall_s": 325.9,
+ "traj_file": "20261130_143201_mount_exam_traj.npy"
+}

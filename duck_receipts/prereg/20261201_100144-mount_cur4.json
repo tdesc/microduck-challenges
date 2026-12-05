@@ -1,0 +1,15 @@
+{
+ "schema": "colony.duck.prereg.v1",
+ "frozen_at": "2026-12-01T10:01:44+00:00",
+ "name": "mount_cur4",
+ "hypothesis": "Дельта из диагноза RISES_BUT_FALLS (cur3 Pro+Air): hold-стек (climb x2 = 8.0 суммарно за удержание на боксе), штраф -2.0 за низкое пребывание в x-окне бокса, progress 4.0 — утка достигнет бокса рано и будет удерживаться: поведение 'встал у кромки и упал' закрепится в залезание",
+ "prediction": "к iter 500: on_box >= 40% времени эпизода, подход (x>0.40) >= 80%, on_box_hold_s >= 1.0 (mount-audit v2, 600 шагов, seed 0)",
+ "refutes": "on_box < 10% или hold < 1.0 при подходе >= 50% — shaping недостаточен, следующая дельта: бокс 7см -> 5см (cur5)",
+ "run": {
+  "task": "Mjlab-GotATalent-MicroDuck",
+  "num_envs": 256,
+  "max_iterations": 800,
+  "seed": 8
+ },
+ "commitment_sha256": "fe07be6326a64e30cb4662f0a820ddb4f5c23b0a9923e6b5ac98d711ef766f95"
+}

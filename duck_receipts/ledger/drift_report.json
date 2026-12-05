@@ -1,0 +1,419 @@
+{
+ "counts": {
+  "event_missing_in_other_book": 2,
+  "link_by_name_only": 13,
+  "no_work_order_event": 5,
+  "order_status_missing": 3,
+  "stale_progress_after_verdict": 2,
+  "trackwave_order_gap": 1,
+  "unknown_order_id": 1,
+  "verdict_unnamed": 1
+ },
+ "envelope": "microduck.drift_report.v1",
+ "findings": [
+  {
+   "class": "missing_event",
+   "detail": {
+    "example_ref": "duck_glass.jsonl:8696",
+    "example_status": "refute",
+    "example_ts": "2026-11-30T11:38:15+00:00",
+    "terminal_event_count": 1
+   },
+   "detector": "event_missing_in_other_book",
+   "id": "event_missing_in_other_book:{\"gf_duck\":\"GF-DUCK-001\",\"source\":\"glass\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-001",
+    "source": "glass"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "example_ref": "duck_receipts/prereg/20261130_141104-mount_cur1-exam.json#$",
+    "example_status": "refute",
+    "example_ts": "2026-11-30T14:11:04+00:00",
+    "terminal_event_count": 3
+   },
+   "detector": "event_missing_in_other_book",
+   "id": "event_missing_in_other_book:{\"gf_duck\":\"GF-DUCK-001\",\"source\":\"prereg\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-001",
+    "source": "prereg"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "prereg_name"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-001\",\"prereg\":\"mount_cur1\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-001",
+    "prereg": "mount_cur1"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "arc_run"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-001\",\"run\":\"mount_cur1\",\"wo\":\"WO-6\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-001",
+    "run": "mount_cur1",
+    "wo": "WO-6"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "hint"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-001\",\"wo\":\"WO-6\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-001",
+    "wo": "WO-6"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "arc_run"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-002\",\"run\":\"roller_air2\",\"wo\":\"WO-7\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-002",
+    "run": "roller_air2",
+    "wo": "WO-7"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "hint"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-002\",\"wo\":\"WO-7\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-002",
+    "wo": "WO-7"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "prereg_name"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-003\",\"prereg\":\"mount_cur2_air\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-003",
+    "prereg": "mount_cur2_air"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "arc_run"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-003\",\"run\":\"mount_cur2_air\",\"wo\":\"WO-8\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-003",
+    "run": "mount_cur2_air",
+    "wo": "WO-8"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "hint"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-003\",\"wo\":\"WO-8\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-003",
+    "wo": "WO-8"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "prereg_name"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-006\",\"prereg\":\"01-58-17_walk_to_point\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-006",
+    "prereg": "01-58-17_walk_to_point"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "prereg_name"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-006\",\"prereg\":\"13-03-52_mount_cur4\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-006",
+    "prereg": "13-03-52_mount_cur4"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "prereg_name"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-006\",\"prereg\":\"15-35-41_mount_cur3\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-006",
+    "prereg": "15-35-41_mount_cur3"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "prereg_name"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-006\",\"prereg\":\"mount_cur3\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-006",
+    "prereg": "mount_cur3"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "note": "machine-readable связь отсутствует; связь только по имени",
+    "via": "prereg_name"
+   },
+   "detector": "link_by_name_only",
+   "id": "link_by_name_only:{\"gf_duck\":\"GF-DUCK-006\",\"prereg\":\"walk_to_point\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-006",
+    "prereg": "walk_to_point"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "bound_event_count": 1,
+    "glass_kinds": []
+   },
+   "detector": "no_work_order_event",
+   "id": "no_work_order_event:{\"gf_duck\":\"GF-DUCK-004\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-004"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "bound_event_count": 1,
+    "glass_kinds": []
+   },
+   "detector": "no_work_order_event",
+   "id": "no_work_order_event:{\"gf_duck\":\"GF-DUCK-005\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-005"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "bound_event_count": 4,
+    "glass_kinds": [
+     "latent_exam"
+    ]
+   },
+   "detector": "no_work_order_event",
+   "id": "no_work_order_event:{\"gf_duck\":\"GF-DUCK-007\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-007"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "bound_event_count": 2,
+    "glass_kinds": [
+     "ledger"
+    ]
+   },
+   "detector": "no_work_order_event",
+   "id": "no_work_order_event:{\"gf_duck\":\"GF-DUCK-008\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-008"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "bound_event_count": 1,
+    "glass_kinds": []
+   },
+   "detector": "no_work_order_event",
+   "id": "no_work_order_event:{\"gf_duck\":\"GF-DUCK-009\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-009"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "example_ref": "duck_glass.jsonl:8696",
+    "observed_event_count": 1693,
+    "registry_origin": "/Users/valentin.kalinin/workspace/colony-ai-runtime/monitoring/release-rc-guard/state/task-flow-recovery-registry.yaml#projects.microduck-glass.factory_orders[0]",
+    "terminal_evidence_count": 4
+   },
+   "detector": "order_status_missing",
+   "id": "order_status_missing:{\"gf_duck\":\"GF-DUCK-001\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-001"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "example_ref": "duck_glass.jsonl:4586",
+    "observed_event_count": 1973,
+    "registry_origin": "/Users/valentin.kalinin/workspace/colony-ai-runtime/monitoring/release-rc-guard/state/task-flow-recovery-registry.yaml#projects.microduck-glass.factory_orders[1]",
+    "terminal_evidence_count": 0
+   },
+   "detector": "order_status_missing",
+   "id": "order_status_missing:{\"gf_duck\":\"GF-DUCK-002\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-002"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "example_ref": "duck_receipts/prereg/20261129_214535-mount_cur2_air.json#$",
+    "observed_event_count": 1858,
+    "registry_origin": "/Users/valentin.kalinin/workspace/colony-ai-runtime/monitoring/release-rc-guard/state/task-flow-recovery-registry.yaml#projects.microduck-glass.factory_orders[2]",
+    "terminal_evidence_count": 0
+   },
+   "detector": "order_status_missing",
+   "id": "order_status_missing:{\"gf_duck\":\"GF-DUCK-003\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-003"
+   }
+  },
+  {
+   "class": "stale",
+   "detail": {
+    "latest_verdict_ts": "2026-12-01T12:42:54+00:00",
+    "stale_event_count": 1525,
+    "stale_example_ref": "duck_glass.jsonl:25477",
+    "stale_example_status": "in_progress",
+    "stale_example_ts": "2026-12-05T18:55:35+00:00",
+    "stale_first_ts": "2026-11-30T11:41:38+00:00",
+    "terminal_verdict_count": 5,
+    "verdict_ref": "duck_glass.jsonl:8696",
+    "verdict_status": "refute",
+    "verdict_ts": "2026-11-30T11:38:15+00:00"
+   },
+   "detector": "stale_progress_after_verdict",
+   "id": "stale_progress_after_verdict:{\"run\":\"mount_cur1\",\"wo\":\"WO-6\"}",
+   "ids": {
+    "run": "mount_cur1",
+    "wo": "WO-6"
+   }
+  },
+  {
+   "class": "stale",
+   "detail": {
+    "latest_verdict_ts": "2026-11-27T07:03:10+00:00",
+    "stale_event_count": 539,
+    "stale_example_ref": "duck_glass.jsonl:4510",
+    "stale_example_status": "in_progress",
+    "stale_example_ts": "2026-11-28T21:09:44+00:00",
+    "stale_first_ts": "2026-11-26T20:46:10+00:00",
+    "terminal_verdict_count": 2,
+    "verdict_ref": "duck_receipts/prereg/20261126_204454-talent_load1.json#$",
+    "verdict_status": "PREDICTION_REFUTED",
+    "verdict_ts": "2026-11-26T20:44:54+00:00"
+   },
+   "detector": "stale_progress_after_verdict",
+   "id": "stale_progress_after_verdict:{\"run\":\"talent_load1\",\"wo\":\"WO-2\"}",
+   "ids": {
+    "run": "talent_load1",
+    "wo": "WO-2"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "gf_order_mentions": 0,
+    "orders_with_plan_id": [
+     "GF-ORDER-006"
+    ],
+    "plan_count": 16,
+    "plan_ids_with_gf_ids": []
+   },
+   "detector": "trackwave_order_gap",
+   "id": "trackwave_order_gap:{\"gf_duck_mentions\":0}",
+   "ids": {
+    "gf_duck_mentions": 0
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "origin": "trackwave://colony-ai#trackwave-codex-d7e36eebf1ad4f49"
+   },
+   "detector": "unknown_order_id",
+   "id": "unknown_order_id:{\"id\":\"GF-d71244fd670d0534e828db90\",\"plan_id\":\"trackwave-codex-d7e36eebf1ad4f49\"}",
+   "ids": {
+    "id": "GF-d71244fd670d0534e828db90",
+    "plan_id": "trackwave-codex-d7e36eebf1ad4f49"
+   }
+  },
+  {
+   "class": "missing_event",
+   "detail": {
+    "field": "execution_status",
+    "prereg_ref": "duck_receipts/prereg/20261201_100144-mount_cur4.json#$",
+    "ruling": "refute",
+    "ruling_src": "duck_receipts/prereg/20261201_225019-mount_cur1-exam-v2.json#$"
+   },
+   "detector": "verdict_unnamed",
+   "id": "verdict_unnamed:{\"gf_duck\":\"GF-DUCK-006\",\"sha8\":\"fe07be63\"}",
+   "ids": {
+    "gf_duck": "GF-DUCK-006",
+    "sha8": "fe07be63"
+   }
+  }
+ ],
+ "generated_at": "2026-12-05T18:56:39+00:00",
+ "snapshot_digest": "3fb98320577e761f16721db42ac6941cb676894215f5949928541ae38ba4eeff",
+ "sources_status": {
+  "glass": "ok",
+  "outcome": "ok",
+  "prereg": "ok",
+  "registry": "ok",
+  "trackwave": "ok"
+ },
+ "state_path": "/Users/valentin.kalinin/workspace/external/microduck-challenges/duck_receipts/ledger/ledger_state.json",
+ "total": 28
+}

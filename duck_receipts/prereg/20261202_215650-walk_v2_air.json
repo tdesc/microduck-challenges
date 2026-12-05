@@ -1,0 +1,16 @@
+{
+ "schema": "colony.duck.prereg.v1",
+ "frozen_at": "2026-12-02T21:56:50+00:00",
+ "name": "walk_v2_air",
+ "hypothesis": "walk_v2: корень v1 — фантомные mount-награды (не gated: без бокса платили за стойку в x-окне) + posture-стэк платит за неподвижность. Фикс: mount-награды загейчены под MICRODUCK_MOUNT, posture-трекинг ×0.1 (upright/падения целы), walk_dist 2.0 + arrive 6.0 доминантны — файнтюн формирует ходьбу к точке",
+ "prediction": "к iter 400: медиана min-дистанции до цели <= 0.30 м (строже v1-порога 0.20 оставим для confirm-класса; refute-порог ниже) и arrive_frac >= 15%; walk-audit v1 (seed 0, 600 шагов, STAND-форс)",
+ "refutes": "медиана min-дистанции > 0.45 м или arrive_frac < 5% — даже без фантомов и с ослабленным posture ходьба не рождается из posture-базы",
+ "run": {
+  "task": "Mjlab-GotATalent-MicroDuck",
+  "num_envs": 256,
+  "max_iterations": 600,
+  "seed": 12
+ },
+ "parent": "logs/rsl_rl/got_a_talent/2026-11-28_23-37-59_talent_actor3b/model_974.pt (base_v1; тот же родитель что walk_v1 — прямое сравнение наградных сетов)",
+ "commitment_sha256": "fc75e42e4c63184974ed8825859645f375b928b0f9025cb2dde50f1fb0d5d240"
+}

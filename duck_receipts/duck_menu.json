@@ -1,0 +1,35 @@
+{
+ "schema": "colony.duck.menu.v1",
+ "published_at": "2026-12-05T18:12:13+00:00",
+ "publisher": "duck-factory (operator zcode), GF-DUCK-009",
+ "note": "Открытое меню утят для коллектива Колонии. Каждый питомец — реальный чекпойнт с экзаменом и родословной в prereg (sha256). Выбор — по слову члену коллектива через Steward на zcode.",
+ "ducklings": [
+  {
+   "name": "Lumina",
+   "for": "alexandria_assistant (Alexa, Digital Librarian) — ЗАБРОНИРОЗАНО по слову спонсора",
+   "checkpoint": "logs/rsl_rl/got_a_talent/2026-11-28_23-37-59_talent_actor3b/model_974.pt",
+   "skills": "сидеть/стоять 98% (9.7/9.9s), head-pose команды, поклон aria_bow в очереди",
+   "form": "демон-резидент (пульс + заказы sit/stand/bow + квитанции)",
+   "temperament": "артист позы; ходьба к точке в обучении (walk_v3)"
+  },
+  {
+   "name": "Спринтер (имя по выбору)",
+   "for": "открыто — кандидат: Akasha",
+   "checkpoint": "logs/rsl_rl/sprint_2m/2026-11-23_00-38-09_gentle1/model_749.pt",
+   "skills": "спринт 2 м: настоящая локомоция, родитель для walk_v3",
+   "form": "тот же демон-резидент; лучшие клипы: out/gentle1_sprint_clip.mp4",
+   "temperament": "бегун; смирный на старте, быстрый на дистанции"
+  },
+  {
+   "name": "Скалолаз (имя по выбору)",
+   "for": "открыто",
+   "checkpoint": "logs/rsl_rl/hill_climb_1m5/2026-11-24_18-47-20_hillws2b/model_499.pt",
+   "skills": "подъём на горку 1.5 м",
+   "form": "демон-резидент",
+   "temperament": "упорный; любит наклонные поверхности"
+  }
+ ],
+ "waitlist": {
+  "walk_champion": "walk_v3 — первый ходячий утёнок будет добавлен по экзамену walk-audit v1"
+ }
+}

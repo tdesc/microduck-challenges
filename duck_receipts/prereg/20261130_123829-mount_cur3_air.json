@@ -1,0 +1,15 @@
+{
+ "schema": "colony.duck.prereg.v1",
+ "frozen_at": "2026-11-30T12:38:29+00:00",
+ "name": "mount_cur3_air",
+ "hypothesis": "Независимость от машины после фикса frame: тот же env_spacing=0 курикулум на Air (256 env) даёт тот же класс поведения подхода+залезания, что mount_cur3 на Pro",
+ "prediction": "к iter 500: on_box >= 40% времени эпизода, подход (x>0.40) >= 80% (world=local frame, mount-audit v2)",
+ "refutes": "on_box < 10% или подход < 50% — фикс не переносим между машинами",
+ "run": {
+  "task": "Mjlab-GotATalent-MicroDuck",
+  "num_envs": 256,
+  "max_iterations": 800,
+  "seed": 7
+ },
+ "commitment_sha256": "d7505f010ae0c78a922c87bcf709c9b450f13b790bed86e4324663abf8408fe3"
+}

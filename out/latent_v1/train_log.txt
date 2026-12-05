@@ -1,0 +1,24 @@
+train_latent.py — latent dynamics v1, seed 0
+numpy 2.4.1
+pair set: /Users/valentin.kalinin/workspace/external/microduck-challenges/out/latent_v1/pairs.npz  n=80  seeds 1000..1079  fall predicate: fell  falls A=0 B=0
+pair set: /Users/valentin.kalinin/workspace/external/microduck-challenges/out/latent_v1/pairs_gat_actor3b_974.npz  n=80  seeds 1100..1179  fall predicate: fell|fell_gravity  falls A=5 B=2
+total pairs: 160, unique seeds: 160, delta mean=-0.0205 m, |delta| min/max=0.0046/0.1193
+split: held-out 32/160 pairs over 32 seeds (fraction 0.200); held seeds [1005, 1010, 1016, 1041, 1052, 1053, 1054, 1064, 1068, 1071, 1072, 1075, 1103, 1108, 1109, 1112, 1119, 1122, 1123, 1126, 1127, 1130, 1134, 1139, 1153, 1155, 1159, 1164, 1166, 1170, 1172, 1178]
+held-out falls A=4 B=1; train falls A=1 B=1
+episode weights: min=0.007812 max=0.007812 (one pair per seed)
+target: delta_mean=-0.02472 m, target_scale=0.03787 m
+pos_weight (A, B) = [127.0, 127.0]
+loss curve (step, weighted sq err incl. pos-weighted BCE): 1:0.0052, 100:0.0001, 200:0.0000, 300:0.0000, 400:0.0000, 500:0.0000, 600:0.0000, 700:0.0000, 800:0.0000, 900:0.0000, 1000:0.0000
+saved model: /Users/valentin.kalinin/workspace/external/microduck-challenges/out/latent_v1/latent_model.npz
+held-out delta MAE = 0.0086 m (train-mean baseline 0.0454 m)
+held-out p_fall ranges A=[0.0003,0.9999] B=[0.0003,0.9999]
+fix (gate rerun): eval_latent.py failed when the exam gate ran it from a foreign cwd
+  (FileNotFoundError: /Users/valentin.kalinin/workspace/colony-ai/out/latent_v1/pairs.npz —
+  relative --pairs was resolved against cwd only). Fix: locate() anchors relative CLI
+  paths to script dir / out / workspace root when the cwd-relative path is missing;
+  no change to metrics, thresholds, split, or training. train_latent.py already anchored
+  via __file__ (OUT_DIR) and was unchanged.
+  retrain after fix: weights array-identical to previous run (all keys np.array_equal).
+  gate rerun 1 (cwd=colony-ai, relative --pairs out/latent_v1/pairs.npz, absolute prereg/model):
+    {"mae": 0.008642, "auc": 0.8136, "pairs_heldout": 32} exit 0 PASS
+  gate rerun 2 (cwd=microduck-challenges, all paths relative): identical metrics, exit 0 PASS
