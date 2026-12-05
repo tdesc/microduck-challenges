@@ -37,6 +37,8 @@ def cmd_freeze(a):
         "refutes": a.refutes,
         "run": {"task": a.run_task, "num_envs": a.run_envs, "max_iterations": a.run_iters, "seed": a.run_seed},
     }
+    if getattr(a, "parent", None):
+        doc["parent"] = a.parent  # ladder lineage (GF-DUCK-006): run_dir + checkpoint
     sha = hashlib.sha256(canonical(doc)).hexdigest()
     doc["commitment_sha256"] = sha
     PREREG.mkdir(parents=True, exist_ok=True)
@@ -71,6 +73,7 @@ def main():
     fr.add_argument("--run-envs", type=int, default=0)
     fr.add_argument("--run-iters", type=int, default=0)
     fr.add_argument("--run-seed", type=int, default=0)
+    fr.add_argument("--parent", default=None)
     j = sub.add_parser("judge")
     j.add_argument("--file", required=True)
     j.add_argument("--verdict", required=True, choices=("PREDICTION_FULFILLED", "PREDICTION_REFUTED", "NOT_EVALUABLE"))
