@@ -806,6 +806,16 @@ def make_env_cfg(
     # Бокс 0.07 м высотой в 0.55 м перед уткой; награды: подойти + залезть
     # (trunk над боксом) + держаться. Курыкалум залезания под номер-мечту.
     if os.environ.get("MICRODUCK_MOUNT"):
+        # Frame fix (mount_cur1 post-mortem, 2026-11-30): the mount rewards
+        # and the single spec-level box both live at spawn-local (0.55, 0),
+        # but grid-spaced env origins (±7 m for 64/256 envs) made the box
+        # physically unreachable for most envs and turned world-x rewards
+        # into free max for the half of the grid with positive origins.
+        # env_spacing=0 collapses origins to zero: world == env-local for
+        # every env, the box is at the same place in every env's world, and
+        # batched warp worlds never collide across envs (visual overlap only).
+        cfg.scene.env_spacing = 0.0
+
         def mount_spec_fn(base_spec: mujoco.MjSpec) -> mujoco.MjSpec:
             box = base_spec.worldbody.add_body(name="mount_box")
             box.add_geom(
@@ -827,6 +837,11 @@ def make_env_cfg(
     # ── Mount rewards (MICRODUCK_MOUNT=1) ───────────────────────────────────
     # Подойти к боксу (x 0.35→0.55), залезть (trunk над боксом при x на боксе),
     # держаться стоя. Всё — из root_link_pos_w (паттерн туговских rewards).
+    # cur4 (2026-12-01, из диагноза mount-audit v2 RISES_BUT_FALLS на cur3):
+    #   - mount_hold w4.0 поверх climb: удвоенная ценность удержания на боксе
+    #   - mount_zone_low −2.0: у бокса по x, но trunk низко (пресловутое
+    #     «прижался и стоишь/сидишь у кромки» — штраф)
+    #   - progress 2.0→4.0: доходить раньше — hold надо успеть собрать
     def _mount_progress(env) -> "torch.Tensor":
         x = env.scene["robot"].data.root_link_pos_w[:, 0]
         return torch.clamp((x - 0.30) / 0.25, min=0.0, max=1.0)
@@ -837,8 +852,85 @@ def make_env_cfg(
         height = torch.tanh(torch.clamp((pos[:, 2] - 0.05) / 0.035, min=0.0))
         return on_box * height
 
-    cfg.rewards["mount_progress"] = RewardTermCfg(func=_mount_progress, weight=2.0)
-    cfg.rewards["mount_climb"] = RewardTermCfg(func=_mount_climb, weight=4.0)
+    def _mount_zone_low(env) -> "torch.Tensor":
+        pos = env.scene["robot"].data.root_link_pos_w
+        in_window = ((pos[:, 0] > 0.41) & (pos[:, 0] < 0.69)).float()
+        low = (pos[:, 2] < 0.075).float()
+        return in_window * low
+
+    # GATED FIX (2026-12-03): these four were unconditional since mount_cur1 —
+    # with no box in the scene (MICRODUCK_MOUNT unset) they rewarded STANDING
+    # in the phantom x-window (0.41, 0.69), silently pulling every non-mount
+    # run (roller_air2, walk_to_point) away from its own goal. Rewards live
+    # and die with their geometry: gate them with the box.
+    if os.environ.get("MICRODUCK_MOUNT"):
+        cfg.rewards["mount_progress"] = RewardTermCfg(func=_mount_progress, weight=4.0)
+        cfg.rewards["mount_climb"] = RewardTermCfg(func=_mount_climb, weight=4.0)
+        cfg.rewards["mount_hold"] = RewardTermCfg(func=_mount_climb, weight=4.0)
+        cfg.rewards["mount_zone_low"] = RewardTermCfg(func=_mount_zone_low, weight=-2.0)
+
+    # ── Walk-to-point adapter (MICRODUCK_WALK=1, ladder stage 1, GF-DUCK-006) ─
+    # mount_refuted WALK_MISSING (2026-12-02, 3 seeds / 2 machines): the base
+    # posture repertoire has no walk-to-point locomotion. This adapter trains
+    # exactly that primitive: a fixed target at world (1.2, 0) (env_spacing=0
+    # makes world == env-local; spawn scatter ±0.5 m gives 0.7–1.7 m starts),
+    # dense −distance shaping plus an arrival-hold bonus. STAND pinned via
+    # sit_prob=0: walking is defined standing — the sit/stand command keeps
+    # resampling but always lands on stand.
+    if os.environ.get("MICRODUCK_WALK"):
+        cfg.scene.env_spacing = 0.0
+        walk_target_xy = (1.2, 0.0)
+        walk_arrive_m = 0.15
+
+        def walk_spec_fn(base_spec: mujoco.MjSpec) -> mujoco.MjSpec:
+            # visual-only target disc (contype=0: no physics) — the exam and
+            # the reels need the goal to be SEEN, not just measured
+            marker = base_spec.worldbody.add_body(name="walk_target")
+            marker.add_geom(
+                name="walk_target_vis", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+                pos=[walk_target_xy[0], walk_target_xy[1], 0.005],
+                size=[0.15, 0.15, 0.005], rgba=[0.9, 0.15, 0.15, 0.5],
+                contype=0, conaffinity=0,
+            )
+            return base_spec
+
+        old_walk_fn = cfg.scene.spec_fn
+        cfg.scene.spec_fn = (walk_spec_fn(old_walk_fn) if callable(old_walk_fn) else walk_spec_fn)
+
+        def _walk_dist(env) -> "torch.Tensor":
+            pos = env.scene["robot"].data.root_link_pos_w
+            d = torch.sqrt(
+                (pos[:, 0] - walk_target_xy[0]) ** 2 + (pos[:, 1] - walk_target_xy[1]) ** 2
+            )
+            return -d
+
+        def _walk_arrive(env) -> "torch.Tensor":
+            pos = env.scene["robot"].data.root_link_pos_w
+            d = torch.sqrt(
+                (pos[:, 0] - walk_target_xy[0]) ** 2 + (pos[:, 1] - walk_target_xy[1]) ** 2
+            )
+            return (d < walk_arrive_m).float()
+
+        cfg.rewards["walk_dist"] = RewardTermCfg(func=_walk_dist, weight=2.0)
+        cfg.rewards["walk_arrive"] = RewardTermCfg(func=_walk_arrive, weight=6.0)
+
+        # walk_v2 (2026-12-03): ladder principle applied — the adapter's skill
+        # rewards must dominate; the base posture-tracking stack pays for
+        # standing still more than walk pays for moving (walk_to_point v1
+        # anti-learned: walk_dist -0.04 -> -2.37, arrive 0.0000). Free the
+        # gait: posture-tracking terms x0.1, keep upright/fall safety.
+        for posture_term, base_w in (
+            ("posture_composite", 3.0), ("posture_height", 1.0),
+            ("posture_height_l1", 6.0), ("posture_height_sharp", 1.0),
+            ("posture_pose_l1", 1.0), ("posture_pose_legs", 4.0),
+            ("posture_stillness", 0.5), ("head_pose_tracking", 0.75),
+        ):
+            if posture_term in cfg.rewards:
+                cfg.rewards[posture_term].weight = base_w * 0.1
+
+        twist_walk = cfg.commands.get("twist")
+        if twist_walk is not None and hasattr(twist_walk, "sit_prob"):
+            twist_walk.sit_prob = 0.0  # STAND pinned: walk is defined standing
 
     cfg.curriculum["head_pose_range"] = CurriculumTermCfg(
         func=microduck_mdp.pose_command_range_curriculum,
